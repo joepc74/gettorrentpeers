@@ -1,0 +1,4 @@
+bcoding==1.5
+bitstring==4.3.1
+Pypubsub==4.0.3
+Requests==2.32.5
