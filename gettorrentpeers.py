@@ -2,6 +2,7 @@ import logging, sys
 import tkinter as tk
 from tkinter.filedialog import askopenfilenames
 import torrent,tracker
+import pyperclip
 
 if '--info' in sys.argv:
     logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -23,3 +24,5 @@ for f in fn:
     ips.update(tracker_obj.dict_sock_addr.keys())
 
 print('\r\n'.join(ips))
+pyperclip.copy('\r\n'.join(ips))
+logging.info(f"Copied {len(ips)} IPs to clipboard")
