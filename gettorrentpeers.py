@@ -1,4 +1,4 @@
-import logging, sys
+import logging, sys, time
 import tkinter as tk
 from tkinter.filedialog import askopenfilenames
 import torrent,tracker
@@ -22,6 +22,8 @@ for f in fn:
     tracker_obj.get_peers_from_trackers(tryconnect=False)
     # logging.info("IPS:",tracker_obj.dict_sock_addr.keys())
     ips.update(tracker_obj.dict_sock_addr.keys())
+    if len(fn)!=1:
+        time.sleep(60) # esperar 1 minuto
 
 print('\r\n'.join(ips))
 pyperclip.copy('\r\n'.join(ips))
